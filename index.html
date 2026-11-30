@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aishwarya Gandhi · Projects</title>
+<meta name="description" content="Projects by Aishwarya Gandhi, Pennsylvania State University: taint analysis with LLMs, account-takeover detection, and AI research tools for small businesses.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231d1f23'/><text x='16' y='21.5' font-family='Georgia,serif' font-size='15' font-weight='700' fill='white' text-anchor='middle'>AG</text></svg>">
+<style>
+  :root {
+    --bg: #fbfaf8; --surface: #ffffff; --surface-2: #f2f0ec; --text: #1d1f23; --muted: #5c6068;
+    --border: #e2dfd9; --accent: #2f5d8a; --accent-soft: #e6eef6;
+    --shadow: 0 1px 2px rgba(20,20,30,.05), 0 6px 20px rgba(20,20,30,.06);
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #121417; --surface: #1a1d21; --surface-2: #22262b; --text: #e7e8ea; --muted: #a2a7af;
+      --border: #2e3339; --accent: #7fb0e0; --accent-soft: #1d2a37; --shadow: none;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #121417; --surface: #1a1d21; --surface-2: #22262b; --text: #e7e8ea; --muted: #a2a7af;
+    --border: #2e3339; --accent: #7fb0e0; --accent-soft: #1d2a37; --shadow: none;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+
+  header { padding: 80px 0 48px; display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; }
+  .eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+  h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(36px, 6vw, 54px); line-height: 1.08; margin: 12px 0 14px; letter-spacing: -.015em; }
+  .intro { font-size: 19px; color: var(--muted); max-width: 640px; margin: 0; }
+  .links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
+  .pill { display: inline-flex; align-items: center; gap: 7px; padding: 8px 15px; border-radius: 999px; border: 1px solid var(--border);
+          background: var(--surface); color: var(--text); text-decoration: none; font-size: 15px; font-weight: 600; }
+  .pill svg { width: 16px; height: 16px; }
+  #theme { background: var(--surface); border: 1px solid var(--border); color: var(--muted); border-radius: 10px;
+           width: 38px; height: 34px; cursor: pointer; flex: none; font-size: 16px; }
+
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; }
+  .filters button { font: 600 14px var(--sans); padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border);
+                    background: var(--surface); color: var(--muted); cursor: pointer; }
+  .filters button[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; padding-bottom: 32px; }
+  .proj { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; box-shadow: var(--shadow);
+          display: flex; flex-direction: column; }
+  .proj[hidden] { display: none; }
+  .thumb { aspect-ratio: 16 / 9; background: var(--surface-2); border-bottom: 1px solid var(--border); overflow: hidden; display: grid; place-items: center; }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+  .thumb.contain img { object-fit: contain; background: #fff; padding: 14px; }
+  .thumb.type { background: #14202c; color: #eaf1f8; padding: 24px; text-align: left; place-items: stretch; }
+  .thumb.type .big { font-family: var(--serif); font-size: 34px; font-weight: 600; line-height: 1.1; }
+  .thumb.type .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+  .thumb.type .chips span { font: 600 12px var(--mono); padding: 3px 8px; border-radius: 6px; background: rgba(255,255,255,.1); }
+  .thumb.type .row { display: flex; flex-direction: column; justify-content: space-between; height: 100%; }
+  .thumb.type .meta { font-size: 13px; opacity: .7; }
+  .body { padding: 20px 22px 22px; display: flex; flex-direction: column; flex: 1; }
+  .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .tag { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); }
+  .tag.lang { background: var(--surface-2); color: var(--muted); }
+  h2 { font-family: var(--serif); font-size: 24px; font-weight: 600; margin: 0 0 4px; line-height: 1.2; }
+  .sub { color: var(--muted); font-size: 14.5px; margin-bottom: 10px; }
+  .proj p { margin: 0 0 12px; font-size: 16px; }
+  .facts { list-style: none; padding: 0; margin: 4px 0 16px; display: grid; gap: 6px; }
+  .facts li { font-size: 14.5px; color: var(--muted); padding-left: 16px; position: relative; }
+  .facts li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .facts b { color: var(--text); font-variant-numeric: tabular-nums; }
+  .actions { margin-top: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+  .actions a { font-size: 14px; font-weight: 600; padding: 7px 13px; border-radius: 9px; text-decoration: none; border: 1px solid var(--border); color: var(--text); }
+  .actions a.primary { background: var(--text); color: var(--bg); border-color: var(--text); }
+
+  section.about { border-top: 1px solid var(--border); padding: 40px 0; display: grid; grid-template-columns: 1fr 2fr; gap: 24px; }
+  section.about h3 { font-family: var(--serif); font-size: 24px; margin: 0; font-weight: 600; }
+  section.about p { margin: 0 0 10px; color: var(--muted); }
+  .skills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .skills span { font-size: 13px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); }
+  footer { border-top: 1px solid var(--border); padding: 26px 0 48px; color: var(--muted); font-size: 14px; }
+
+  @media (max-width: 760px) {
+    header { padding: 48px 0 32px; }
+    .grid { grid-template-columns: 1fr; }
+    section.about { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div>
+      <div class="eyebrow">Security · AI · Program analysis</div>
+      <h1>Aishwarya Gandhi</h1>
+      <p class="intro">Information Sciences and Technology at Penn State. I build AI systems for security and decision-making, and I care about making them verifiable: every claim traced to evidence, every model decision checked by code.</p>
+      <div class="links">
+        <a class="pill" href="https://github.com/Aishu45">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+          GitHub
+        </a>
+        <a class="pill" href="#projects">Projects ↓</a>
+      </div>
+    </div>
+    <button id="theme" aria-label="Toggle dark mode">◐</button>
+  </header>
+
+  <main id="projects">
+    <div class="filters" role="group" aria-label="Filter projects">
+      <button aria-pressed="true" data-f="all">All</button>
+      <button aria-pressed="false" data-f="research">Research</button>
+      <button aria-pressed="false" data-f="security">Security</button>
+      <button aria-pressed="false" data-f="hackathon">Hackathons</button>
+    </div>
+
+    <div class="grid">
+
+      <article class="proj" data-cat="research security">
+        <div class="thumb contain"><img src="img/dfsan.png" alt="System flow from function metadata through LLM to DFSan wrappers" loading="lazy"></div>
+        <div class="body">
+          <div class="tags"><span class="tag">Research</span><span class="tag">Taint analysis</span><span class="tag lang">Python · C</span></div>
+          <h2>LLM-Generated DFSan Wrappers</h2>
+          <div class="sub">Research paper · Pennsylvania State University</div>
+          <p>Uses LLMs to infer how data flows through library functions from their signatures, then compiles those specifications into wrappers for LLVM's DataFlowSanitizer and tests them under a real DFSan runtime.</p>
+          <ul class="facts">
+            <li>Generator reproduces LLVM's behaviour on <b>13/13</b> functions from correct specs</li>
+            <li>Found a gap in stock LLVM: <b>atoi</b> silently drops taint</li>
+            <li>Validator feedback loop doubled exact wrappers vs. schema checks alone</li>
+          </ul>
+          <div class="actions">
+            <a class="primary" href="https://aishu45.github.io/llm-dfsan-wrapper-gen/">Project page</a>
+            <a href="https://github.com/Aishu45/llm-dfsan-wrapper-gen">Code</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj" data-cat="security hackathon">
+        <div class="thumb contain"><img src="img/sentinel.png" alt="Sentinel verdict anatomy chart" loading="lazy"></div>
+        <div class="body">
+          <div class="tags"><span class="tag">Security</span><span class="tag">Hackathon</span><span class="tag lang">Python</span></div>
+          <h2>Sentinel</h2>
+          <div class="sub">AI account-takeover defense that can't be talked out of it</div>
+          <p>Scores every login session for takeover risk: rules set a risk floor, a per-user anomaly model measures how unusual the session is, and an LLM investigator explains the case. Code, not the model, makes the final call, so nothing an attacker types can lower the risk.</p>
+          <ul class="facts">
+            <li><b>86.2%</b> of takeovers stopped on 75,000+ real-behaviour logins, <b>0.21%</b> of legitimate users locked</li>
+            <li>Verdict held in <b>144/144</b> red-team manipulation attempts</li>
+          </ul>
+          <div class="actions">
+            <a class="primary" href="https://youtu.be/cLmFXhhFtkQ">Demo video</a>
+            <a href="https://github.com/Aishu45/Sentinel-ato">Code</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj" data-cat="security hackathon">
+        <div class="thumb type"><div class="row">
+          <div>
+            <div class="big">TakeoverGuard</div>
+            <div class="chips"><span>MITRE ATT&amp;CK</span><span>OWASP</span><span>ISO/IEC 27001</span><span>Isolation Forest</span></div>
+          </div>
+          <div class="meta">26 account-takeover attacks · simulate → detect → score → fix → re-test</div>
+        </div></div>
+        <div class="body">
+          <div class="tags"><span class="tag">Security</span><span class="tag">Hackathon</span><span class="tag lang">Python</span></div>
+          <h2>TakeoverGuard</h2>
+          <div class="sub">Predicting account takeovers before the money leaves</div>
+          <p>A B2B test lab for bank and payment risk teams. Simulates 26 takeover attacks, detects them with rules and a machine-learning model, prices the business impact of each, recommends the fix and re-tests to prove it works, with every step traced for monitoring.</p>
+          <ul class="facts">
+            <li><b>26</b> attack scenarios mapped to MITRE ATT&amp;CK, OWASP and ISO/IEC 27001</li>
+            <li>Streamlit analyst console with a live monitor and ROI model</li>
+          </ul>
+          <div class="actions">
+            <a class="primary" href="https://www.loom.com/share/9f6ad081c242487a8806982371988c94">Demo video</a>
+            <a href="https://github.com/Aishu45/Hackathon1">Code</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj" data-cat="hackathon">
+        <div class="thumb"><img src="img/mainstreet.png" alt="MainStreet AI Discover screen comparing neighborhoods" loading="lazy"></div>
+        <div class="body">
+          <div class="tags"><span class="tag">Hackathon</span><span class="tag">Team project</span><span class="tag lang">TypeScript</span></div>
+          <h2>MainStreet AI</h2>
+          <div class="sub">The AI growth team for every small business · Hack the Unreachable, NYC</div>
+          <p>An evidence-labeled research workflow for first-time business owners: where to open, whether customers will buy, whether the numbers work, and a printable dossier for a lender. Every number is labeled as observed data, synthetic panel, owner assumption or AI hypothesis.</p>
+          <ul class="facts">
+            <li>Five-stage journey with a deterministic finance model (no LLM in the numbers)</li>
+            <li>Real paid research calls settled in USDC on Base under a hard budget cap</li>
+          </ul>
+          <div class="actions">
+            <a class="primary" href="https://github.com/Aishu45/MainStreet-AI">Code</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <section class="about">
+    <h3>About</h3>
+    <div>
+      <p>My work sits where AI meets security: making taint analysis scale with language models, and building fraud and takeover defenses where the model explains but code decides.</p>
+      <div class="skills">
+        <span>Python</span><span>C / LLVM</span><span>TypeScript</span><span>Dynamic taint analysis</span><span>Fraud &amp; ATO detection</span>
+        <span>LLM evaluation</span><span>Machine learning</span><span>Next.js</span><span>Streamlit</span>
+      </div>
+    </div>
+  </section>
+
+</div>
+<footer><div class="wrap">© 2026 Aishwarya Gandhi</div></footer>
+
+<script>
+  const buttons = document.querySelectorAll(".filters button");
+  buttons.forEach(b => b.addEventListener("click", () => {
+    buttons.forEach(x => x.setAttribute("aria-pressed", x === b));
+    document.querySelectorAll(".proj").forEach(p => {
+      p.hidden = b.dataset.f !== "all" && !p.dataset.cat.split(" ").includes(b.dataset.f);
+    });
+  }));
+  const root = document.documentElement;
+  try { const t = localStorage.getItem("theme"); if (t) root.dataset.theme = t; } catch {}
+  document.getElementById("theme").addEventListener("click", () => {
+    const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    root.dataset.theme = dark ? "light" : "dark";
+    try { localStorage.setItem("theme", root.dataset.theme); } catch {}
+  });
+</script>
+</body>
+</html>
