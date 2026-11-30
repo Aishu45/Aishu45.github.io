@@ -58,7 +58,7 @@
   .pill svg { width: 16px; height: 16px; }
   .pill.loc { background: none; border-style: dashed; color: var(--muted); font-weight: 500; }
 
-  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 34px; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 34px; }
   .stat { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; box-shadow: var(--shadow); }
   .stat .num { font-family: var(--serif); font-size: 32px; font-weight: 600; line-height: 1.1; }
   .stat .lbl { color: var(--muted); font-size: 14px; line-height: 1.4; margin-top: 4px; }
@@ -162,7 +162,7 @@
 
   @media (max-width: 760px) {
     header.hero { padding: 44px 0 24px; }
-    .stats { grid-template-columns: repeat(2, 1fr); }
+    .stats { grid-template-columns: 1fr; }
     .grid, .events, .skillgrid, .two { grid-template-columns: 1fr; }
     .hl li, .job { grid-template-columns: 1fr; gap: 4px; }
     .job { gap: 10px; }
@@ -206,7 +206,6 @@
       <div class="stat"><div class="num">7+ yrs</div><div class="lbl">application, mobile and cloud security</div></div>
       <div class="stat"><div class="num">1,000+</div><div class="lbl">applications assessed</div></div>
       <div class="stat"><div class="num">15</div><div class="lbl">engineers led; turnaround improved 80%</div></div>
-      <div class="stat"><div class="num">Top 20</div><div class="lbl">MetaCTF global CTF ranking, 2025</div></div>
     </div>
   </header>
 
