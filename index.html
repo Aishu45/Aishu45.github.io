@@ -127,6 +127,10 @@
   .actions a.primary { background: var(--text); color: var(--bg); border-color: var(--text); }
   .actions .note { font-size: 13.5px; color: var(--muted); align-self: center; padding: 7px 4px; }
 
+  .chain { margin: 2px 0 14px; padding-left: 22px; display: grid; gap: 4px; }
+  .chain li { font-size: 14.5px; color: var(--muted); padding-left: 2px; }
+  .chain li::marker { color: var(--accent); font-weight: 700; }
+  .tools { margin-top: auto; font-size: 13px; color: var(--muted); font-family: var(--mono); }
   /* events */
   .events { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
   .ev { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px 22px; box-shadow: var(--shadow);
@@ -337,14 +341,18 @@
         <div class="body">
           <div class="tags"><span class="tag">Forensics lab</span><span class="tag">Penn State</span></div>
           <h3>Digital Forensics Lab</h3>
-          <div class="sub">Penn State M.S. Cybersecurity · reconstructing an incident to disprove a fabricated narrative</div>
-          <p>In this lab investigation, I reconstructed a full incident timeline by correlating GPX movement traces, Discord logs and memory artifacts, then recovered a steganographically hidden VeraCrypt password to decrypt the key evidence.</p>
-          <ul class="facts">
-            <li>Built the scenario and evidence artifacts with FTK Imager, Autopsy, hex editing and memory images</li>
-            <li>Demonstrates structured evidence collection and analysis end to end</li>
-          </ul>
-        </div>
-      </article>
+          <div class="sub">Penn State M.S. Cybersecurity · designed a story-driven forensics challenge</div>
+          <p>A student disappears, his laptop is found burned, and his roommate tells campus security he was dealing drugs. I wrote the scenario and planted the evidence so that investigators who follow it carefully prove the roommate's story false.</p>
+          <ol class="chain">
+            <li>GPX trace of the last five locations visited</li>
+            <li>Discord logs and a spreadsheet that seem to confirm the rumor</li>
+            <li>Burned-laptop images and a corrupted PDF repaired in a hex editor</li>
+            <li>Browser history hidden in a BAT file</li>
+            <li>A QR-code hint leading to audio steganography that reveals a VeraCrypt password</li>
+            <li>The decrypted recording and a hidden, encrypted confession</li>
+          </ol>
+          <div class="tools">FTK Imager · Autopsy · hex editing · memory images · steganography · VeraCrypt</div>
+        </article>
 
 
       <article class="proj" data-cat="security hackathon">
