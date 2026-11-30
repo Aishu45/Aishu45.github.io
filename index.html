@@ -84,6 +84,23 @@
   .hl p { margin: 4px 0 0; color: var(--muted); font-size: 15.5px; }
   h2.section { font-family: var(--serif); font-size: 28px; font-weight: 600; margin: 0 0 16px; }
   @media (max-width: 760px) { .hl li { grid-template-columns: 1fr; gap: 4px; } }
+  .events { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 0 0 44px; }
+  .ev { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px 22px; box-shadow: var(--shadow);
+        display: flex; flex-direction: column; }
+  .ev .top { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+  .ev .date { color: var(--muted); font-size: 13.5px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .ev h3 { font-size: 17px; margin: 0; line-height: 1.35; }
+  .ev .host { color: var(--muted); font-size: 14px; margin: 4px 0 12px; }
+  .ev blockquote { margin: 0 0 12px; padding: 2px 0 2px 14px; border-left: 3px solid var(--accent); font-family: var(--serif);
+                   font-size: 17px; line-height: 1.5; }
+  .ev .topics { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
+  .ev .topics span { font-size: 12.5px; padding: 2px 8px; border-radius: 6px; background: var(--surface-2); color: var(--muted); }
+  .ev a.read { margin-top: auto; font-size: 14px; font-weight: 600; text-decoration: none; }
+  .ev .badge { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 6px; margin-bottom: 8px; align-self: flex-start;
+               background: #efe7fb; color: #5b3a99; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ev .badge { background: #2a2140; color: #c9b3f2; } }
+  :root[data-theme="dark"] .ev .badge { background: #2a2140; color: #c9b3f2; }
+  @media (max-width: 760px) { .events { grid-template-columns: 1fr; } }
   section.about { border-top: 1px solid var(--border); padding: 40px 0; display: grid; grid-template-columns: 1fr 2fr; gap: 24px; }
   section.about h3 { font-family: var(--serif); font-size: 24px; margin: 0; font-weight: 600; }
   section.about p { margin: 0 0 10px; color: var(--muted); }
@@ -146,6 +163,46 @@
         </div>
       </li>
     </ul>
+  </section>
+
+  <section id="events" aria-labelledby="ev-title">
+    <h2 class="section" id="ev-title">Conferences &amp; events</h2>
+    <div class="events">
+
+      <article class="ev">
+        <div class="top"><h3>Official Cybersecurity Summit · New York</h3><span class="date">Nov 2026</span></div>
+        <div class="host">Panels on third-party risk, AI agents and incident response</div>
+        <blockquote>The next breach probably won't come in through an unpatched CVE. It'll come in with a key.</blockquote>
+        <div class="topics"><span>Stale vendor access</span><span>AI agent controls</span><span>Deepfake fraud</span><span>Incident response</span></div>
+        <a class="read" href="https://www.linkedin.com/posts/aishwarya-gandhi-_cybersecuritysummit-newyork-cybersecurity-activity-7530785403507736578-ThVF">Read my takeaways →</a>
+      </article>
+
+      <article class="ev">
+        <div class="top"><h3>NY Metro Joint Cybersecurity Conference · OWASP NYC</h3><span class="date">Nov 2026</span></div>
+        <div class="host">Talk by Mike Wilkes (Aikido Security) on quantum machine learning and national security</div>
+        <blockquote>A model that finds a reused nonce hasn't broken the math. It has found a route around it.</blockquote>
+        <div class="topics"><span>AI cryptanalysis</span><span>Post-quantum cryptography</span><span>Q-Day</span></div>
+        <a class="read" href="https://www.linkedin.com/posts/aishwarya-gandhi-_quantumsecurity-cryptography-quantumcomputing-activity-7525448763008569344-YtC3">Read my takeaways →</a>
+      </article>
+
+      <article class="ev">
+        <span class="badge">Exclusive book launch</span>
+        <div class="top"><h3>CISO: AI Security Exchange</h3><span class="date">Oct 2026</span></div>
+        <div class="host">Hosted by Ashish Rajan and Eric Freeman · signed copy of <i>AI Security Engineering</i> from the author</div>
+        <blockquote>A better approach may be a pause switch: use small, distilled classifier models to score each agent action in real time, and when something looks unusual, pause it and require step-up approval instead of shutting the whole agent down.</blockquote>
+        <div class="topics"><span>Agent kill switches</span><span>Secure agent architecture</span><span>Open-weight models</span></div>
+        <a class="read" href="https://www.linkedin.com/posts/aishwarya-gandhi-_last-week-i-attended-the-ciso-ai-security-activity-7518087586532233216-Lm_F">Read my takeaways →</a>
+      </article>
+
+      <article class="ev">
+        <div class="top"><h3>CISO Executive Round Table · New York</h3><span class="date">Sep 2026</span></div>
+        <div class="host">Hosted by GlobalCISO Leadership Foundation, Center for Internet Security and RiskProfiler</div>
+        <blockquote>AI is changing not just the technology but also how decisions, workflows, and actions get executed.</blockquote>
+        <div class="topics"><span>AI governance</span><span>CIS Controls</span><span>Agentic AI</span><span>Shadow AI</span></div>
+        <a class="read" href="https://www.linkedin.com/posts/aishwarya-gandhi-_ciso-aigovernance-agenticai-activity-7506429728925478912-b1Ua">Read my takeaways →</a>
+      </article>
+
+    </div>
   </section>
 
   <main id="projects">
@@ -244,9 +301,10 @@
     <h3>About</h3>
     <div>
       <p>My work sits where AI meets security: making taint analysis scale with language models, and building fraud and takeover defenses where the model explains but code decides.</p>
+      <p>Outside of building, I spend a lot of time in New York's security community, at CISO round tables, OWASP and industry summits, writing up what I learn about securing AI agents, AI governance and the future of cryptography.</p>
       <div class="skills">
         <span>Python</span><span>C / LLVM</span><span>TypeScript</span><span>Dynamic taint analysis</span><span>Fraud &amp; ATO detection</span>
-        <span>LLM evaluation</span><span>Machine learning</span><span>Next.js</span><span>Streamlit</span>
+        <span>LLM evaluation</span><span>Machine learning</span><span>Next.js</span><span>Streamlit</span><span>AI governance</span><span>AI agent security</span>
       </div>
     </div>
   </section>
