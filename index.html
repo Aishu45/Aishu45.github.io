@@ -145,6 +145,10 @@
   .ev a.read { margin-top: auto; font-size: 14px; font-weight: 600; text-decoration: none; }
   .ev .badge { align-self: flex-start; margin-bottom: 8px; }
 
+  .also { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; }
+  .also-h { font-size: 13px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-right: 4px; }
+  .chip-ev { font-size: 14px; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); }
+  .chip-ev em { font-style: normal; font-weight: 500; color: var(--muted); margin-left: 4px; }
   /* skills / education */
   .skillgrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
   .sk { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; }
@@ -453,6 +457,11 @@
       </article>
 
     </div>
+    <div class="also">
+      <span class="also-h">Also attended</span>
+      <span class="chip-ev">BSides NYC <em>2026</em></span>
+      <span class="chip-ev">BSides Philadelphia <em>2025</em></span>
+    </div>
   </section>
 
   <section class="block" id="skills" aria-labelledby="sk-title">
@@ -473,9 +482,10 @@
         <div class="item"><div class="t">B.E. Computer Science · Kolhapur Institute of Technology, India</div><div class="d">2011 – 2015</div></div>
       </div>
       <div class="card">
-        <h3>Certifications &amp; frameworks</h3>
+        <h3>Certifications &amp; awards</h3>
         <div class="item"><div class="t">Cloud Security Professional · Pentesters Academy</div><div class="d">2021</div></div>
         <div class="item"><div class="t">MetaCTF Global CTF · Top 20</div><div class="d">2025</div></div>
+        <div class="item"><div class="t">Winner · MONEY TALKS #3 AI × Finance Hackathon</div><div class="d">2026 · Block Convey, Fordham Gabelli School of Business</div></div>
         <div class="item"><div class="t">Frameworks</div><div class="d">MITRE ATT&amp;CK · ISO 27001 · NIST · OWASP Top 10 · CIS Controls</div></div>
       </div>
     </div>
